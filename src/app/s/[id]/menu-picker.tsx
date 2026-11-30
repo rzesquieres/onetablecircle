@@ -18,6 +18,7 @@ import { SUPABASE_URL } from "@/lib/supabase/env";
 import type { Menu, MenuItem } from "@/lib/types";
 import { ForWhom, QtyStepper, useForWhom } from "./for-whom";
 import type { TabProps } from "./tab-props";
+import { IndicativePricesNote } from "@/components/indicative-price";
 
 /** Browse the store's menu by category; tap an item to choose options and add it. */
 export function MenuPicker({ data, me, reload, menu }: Pick<TabProps, "data" | "me" | "reload"> & { menu: Menu }) {
@@ -117,6 +118,7 @@ export function MenuPicker({ data, me, reload, menu }: Pick<TabProps, "data" | "
         )}
       </div>
       {added && <Notice>{added} ✓</Notice>}
+      <IndicativePricesNote />
       <ul className="flex flex-col gap-2">
         {items.map((item) => {
           const url = photoUrl(SUPABASE_URL, item.photo_path);
@@ -436,6 +438,7 @@ function ItemSheet({
               {busy ? "Adding…" : `Add · ${item.price_status === "estimated" ? "~" : ""}${formatMoney(each * qty, currency)}`}
             </Button>
           </div>
+          <IndicativePricesNote short className="mt-2 justify-center" />
         </div>
       </div>
     </div>
