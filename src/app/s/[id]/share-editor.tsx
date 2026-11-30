@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { INDICATIVE_SHORT_NOTE } from "@/components/indicative-price";
 import { Button, Chip, Label, Notice } from "@/components/ui";
 import { allocate } from "@/lib/bill";
 import { formatMoney } from "@/lib/money";
@@ -162,6 +163,7 @@ export function ShareEditor({
               ? "Split by portions."
               : `Split evenly between ${chosen.length} people.`}{" "}
             Service charge and tip follow each person&apos;s share.
+            {preview ? ` ${INDICATIVE_SHORT_NOTE}` : ""}
           </p>
         </div>
       )}

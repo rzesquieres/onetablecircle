@@ -1,5 +1,6 @@
 "use client";
 
+import { INDICATIVE_LABEL, INDICATIVE_PRICES_NOTE } from "@/components/indicative-price";
 import { Card, Notice } from "@/components/ui";
 import { itemsFor, optionsText } from "@/lib/consolidate";
 import { formatMoney } from "@/lib/money";
@@ -53,8 +54,8 @@ function WaitingForBill({ data, me }: TabProps) {
           </ul>
           {priced.length > 0 && (
             <p className="border-t border-line pt-2 text-sm">
-              Rough estimate: <span className="font-semibold">{formatMoney(estimate)}</span>{" "}
-              <span className="text-ink-soft">before service charge. The receipt decides the final amount.</span>
+              {INDICATIVE_LABEL} total: <span className="font-semibold">{formatMoney(estimate)}</span>{" "}
+              <span className="text-ink-soft">before service charge. {INDICATIVE_PRICES_NOTE}</span>
             </p>
           )}
         </Card>

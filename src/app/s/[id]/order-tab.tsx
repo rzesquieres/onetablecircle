@@ -6,6 +6,7 @@ import { optionsText } from "@/lib/consolidate";
 import { formatMoney } from "@/lib/money";
 import { friendlyError, getSupabase } from "@/lib/supabase/client";
 import { canRemoveItem } from "@/lib/session-rules";
+import { IndicativePricesNote } from "@/components/indicative-price";
 import { FreeTextForm } from "./free-text-form";
 import { MenuPicker } from "./menu-picker";
 import { ShareEditor } from "./share-editor";
@@ -65,6 +66,7 @@ export function OrderTab(props: TabProps) {
         <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-soft">
           Everyone&apos;s items ({data.items.length})
         </h2>
+        {items.some((i) => i.unit_price_centavos !== null) && <IndicativePricesNote short className="mb-2" />}
         {items.length === 0 ? (
           <p className="text-ink-soft">Nothing ordered yet.</p>
         ) : (
